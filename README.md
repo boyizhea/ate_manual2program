@@ -144,24 +144,19 @@ python chip_manual_data_agent.py
 ## 🔧 常见问题排查 
 
 - 问题 **1** ：未找到任何支持的文件
-- 
-检查 pdf_dir 路径是否正确，及 datasheet 文件夹中有支持格式的文件（PDF/JPG/PNG/BMP）。 
+- 检查 pdf_dir 路径是否正确，及 datasheet 文件夹中有支持格式的文件（PDF/JPG/PNG/BMP）。 
 
 - 问题 **2** ： **JSON** 解析失败
-- 
-检查 LLM API 密钥、Base URL 是否正确，确认大模型正常响应；若仍失败，可适当调整 LLM 提示词（位于代码中全局常量部分）。 
+- 检查 LLM API 密钥、Base URL 是否正确，确认大模型正常响应；若仍失败，可适当调整 LLM 提示词（位于代码中全局常量部分）。 
 
 - 问题 **3** ： **MinerU** 解析失败
-- 
-检查 MinerU Token 是否有效，确保网络正常，可重启程序重试。 
+- 检查 MinerU Token 是否有效，确保网络正常，可重启程序重试。 
 
 - 问题 **4** ： **Excel** 生成失败
-- 
-检查 openpyxl 库是否安装成功，确保输出目录（output/）有写入权限。 
+- 检查 openpyxl 库是否安装成功，确保输出目录（output/）有写入权限。 
 
 - 问题 **5** ：依赖安装失败
-- 
-升级 pip 版本（pip install --upgrade pip），再重新安装依赖。 
+- 升级 pip 版本（pip install --upgrade pip），再重新安装依赖。 
 
 ## 🔧 注意事项 
 
