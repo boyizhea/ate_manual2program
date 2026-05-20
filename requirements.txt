@@ -1,0 +1,11 @@
+# MinerU PDF解析SDK
+mineru-open-sdk
+
+# 大模型调用（兼容OpenAI接口）
+openai
+
+# Excel文件读写
+openpyxl
+
+# 环境变量加载
+python-dotenv
