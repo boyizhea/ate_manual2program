@@ -52,13 +52,9 @@
 
 ## **1.** 克隆仓库 
 
-bash 
-
-# 克隆 GitHub 仓库（替换为你的仓库地址） git clone https://github.com/你的用户名/chip-manual-data-agent.git cd chip-manual-data-agent 
+# 克隆 GitHub 仓库（替换为你的仓库地址） git clone https://github.com/boyizhea/ate_manual2program
 
 ## **2.** 安装依赖 
-
-bash 
 
 # 使用 pip 安装所有依赖 pip install -r requirements.txt 
 
@@ -70,11 +66,10 @@ bash
 
 2. 编辑 test.env 文件，填入以下必填信息： 
 
-env 
-
-# .env 文件内容（必填项） 
-
-MINERU_TOKEN=你的 MinerU API 密钥 LLM_API_KEY=你的大模型 API 密钥 LLM_BASE_URL=你的大模型 API 地址（如 https://api.deepseek.com） LLM_MODEL=使用的大模型名称（如 deepseek-v4-flash） 
+MINERU_TOKEN=你的 MinerU API 密钥 
+LLM_API_KEY=你的大模型 API 密钥 
+LLM_BASE_URL=你的大模型 API 地址（如 https://api.deepseek.com） 
+LLM_MODEL=使用的大模型名称（如 deepseek-v4-flash） 
 
 ## **4.** 准备待处理文件 
 
@@ -84,17 +79,16 @@ MINERU_TOKEN=你的 MinerU API 密钥 LLM_API_KEY=你的大模型 API 密钥 LLM
 
 配置完成后，执行以下命令启动程序，全程自动化执行，无需人工干预： 
 
-bash # 启动主程序 python chip_manual_data_agent.py 
+# 启动主程序 
+python chip_manual_data_agent.py 
 
 ## 运行流程说明 
 
 1. 程序启动后，自动扫描 datasheet 文件夹中的所有支持格式文件 
 
-2. 对每个文件，先通过 MinerU 解析，获取结构化文本与表格内容（仅解析 1 次，复 用结果） 
+2. 对每个文件，先通过 MinerU 解析，获取结构化文本与表格内容（仅解析1次，复用结果） 
 
-3. 依次执行：DC Specs 提取 → Pinmap 提取 → Level 生成 → Test Instance 提 
-
-取 
+3. 依次执行：DC Specs 提取 → Pinmap 提取 → Level 生成 → Test Instance 提取 
 
 4. 动保存 JSON 备份文件至 json_file/ 目录（按文件名分类） 
 
@@ -146,25 +140,20 @@ bash # 启动主程序 python chip_manual_data_agent.py
 
 ## 🔧 常见问题排查 
 
-- 问题 **1** ：未找到任何支持的文件 → 检查 pdf_dir 路径是否正确，及 datasheet 
+- 问题 **1** ：未找到任何支持的文件 
+检查 pdf_dir 路径是否正确，及 datasheet 文件夹中有支持格式的文件（PDF/JPG/PNG/BMP）。 
 
-- 文件夹中有支持格式的文件（PDF/JPG/PNG/BMP）。 
+- 问题 **2** ： **JSON** 解析失败
+检查 LLM API 密钥、Base URL 是否正确，确认大模型正常响应；若仍失败，可适当调整 LLM 提示词（位于代码中全局常量部分）。 
 
-- 问题 **2** ： **JSON** 解析失败 → 检查 LLM API 密钥、Base URL 是否正确，确认大模 
+- 问题 **3** ： **MinerU** 解析失败 
+检查 MinerU Token 是否有效，确保网络正常，可重启程序重试。 
 
-- 型正常响应；若仍失败，可适当调整 LLM 提示词（位于代码中全局常量部分）。 
+- 问题 **4** ： **Excel** 生成失败
+检查 openpyxl 库是否安装成功，确保输出目录（output/）有写入权限。 
 
-- 问题 **3** ： **MinerU** 解析失败 → 检查 MinerU Token 是否有效，确保网络正常，可 
-
-- 重启程序重试。 
-
-- 问题 **4** ： **Excel** 生成失败 → 检查 openpyxl 库是否安装成功，确保输出目录 
-
-- （output/）有写入权限。 
-
-- 问题 **5** ：依赖安装失败 → 升级 pip 版本（pip install --upgrade pip），再重新 
-
-- 安装依赖。 
+- 问题 **5** ：依赖安装失败
+升级 pip 版本（pip install --upgrade pip），再重新安装依赖。 
 
 ## 🔧 注意事项 
 
@@ -191,6 +180,6 @@ bash # 启动主程序 python chip_manual_data_agent.py
 
 项目用于比赛提交，基于公开第三方库实现核心功能，无侵权行为。 
 
-若有部署、运行相关问题，可参考常见问题排查，或补充日志信息进行问题定位。 |（注：文档部分内容可能由 AI 生成） 
+若有部署、运行相关问题，可参考常见问题排查，或补充日志信息进行问题定位。 |（注：文档部分内容由 AI 生成） 
 
 
