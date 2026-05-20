@@ -1,0 +1,2 @@
+# ate_manual2program
+基于MinerU+大模型的芯片手册自动化Data Agent，可从芯片PDF/图片手册中自动提取DC Specs、Pinmap、Level参数及Test Instance测试项，生成标准化汇总Excel，并保留JSON数据备份，全程自动化执行，适用于Teradyne J750 ATE测试程序准备场景，高效替代人工解析芯片手册的繁琐流程
