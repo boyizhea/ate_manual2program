@@ -83,7 +83,7 @@ LLM_MODEL=使用的大模型名称（如 deepseek-v4-flash）
 配置完成后，执行以下命令启动程序，全程自动化执行，无需人工干预： 
 
 # 启动主程序 
-python chip_manual_data_agent.py 
+python chip_manual_data_agent_v10.py 
 
 ## 运行流程说明 
 
